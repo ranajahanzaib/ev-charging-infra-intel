@@ -58,10 +58,14 @@ representative at an online or offline event.
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported to the community leaders responsible for enforcement at
-[INSERT CONTACT METHOD].
-All complaints will be reviewed and investigated promptly and fairly.
+To report conduct on GitHub, use the report controls on the relevant issue,
+pull request, discussion, or comment. See [GitHub's reporting guidance](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam)
+for the available options. If a report cannot be filed against existing
+content, contact the [repository owner](https://github.com/ranajahanzaib)
+through GitHub. Do not post private or identifying details in a public issue.
+
+Reports will be reviewed and handled with care for the privacy of everyone
+involved.
 
 All community leaders are obligated to respect the privacy and security of the
 reporter of any incident.

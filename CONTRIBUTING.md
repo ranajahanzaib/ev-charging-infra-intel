@@ -1,46 +1,36 @@
-## Contributing
+# Contributing
 
-We welcome contributions of all kinds to improve this project! Here's how you can get involved:
+Contributions to ChargeAtlas are welcome. Issues and pull requests should describe the user need, the proposed change, and any effects on data provenance or audit interpretation.
 
-1. **Fork the Repository**: Start by forking the repository to your GitHub account.
+## Development setup
 
-2. **Clone Your Fork**: Clone the forked repository to your local machine:
+Requirements: Node.js 24, pnpm 12, and Go 1.27. Docker is optional for the local PostGIS service.
 
-   ```bash
-   git clone <repo_url>
-   cd repo_dir
-   ```
+```sh
+git clone https://github.com/ranajahanzaib/ev-charging-infra-intel.git
+cd ev-charging-infra-intel
+cp .env.example .env
+make setup
+make dev
+```
 
-3. **Create a Branch**: Create a new branch for your feature or bug fix:
+Use `make dev-fixture` to exercise the interface without AFDC credentials. Fixture records are fabricated and must not be reported as real station observations.
 
-   ```bash
-   git checkout -b feature-name
-   ```
+## Before opening a pull request
 
-4. **Make Changes**: Make your changes to the codebase. Be sure to follow existing code style and conventions.
+Run the checks relevant to the change:
 
-5. **Commit Changes**: Commit your changes with a clear and descriptive message:
+```sh
+make test
+make lint
+make audit
+make build
+```
 
-   ```bash
-   git commit -m "Add detailed description of the changes"
-   ```
+For changes to calculations, include tests for eligibility, missing values, boundary cases, and evidence references. For changes that alter source interpretation, update the relevant methodology and data dictionary pages. Keep API keys and other credentials out of source files, issues, pull requests, logs, and fixtures.
 
-6. **Push Changes**: Push your changes to your fork:
+Pull requests should explain what changed, how it was checked, and any known limitations. Link related issues when applicable.
 
-   ```bash
-   git push origin feature-name
-   ```
+## Reporting issues
 
-7. **Submit a Pull Request**: Open a pull request from your branch to the main repository's branch. Include a detailed description of your changes and the problem they solve.
-
-8. **Review and Feedback**: Participate in the review process. Make any requested changes, and your contribution will be merged!
-
-### Guidelines
-
-- Ensure your code follows the existing style and conventions.
-- Include tests for any new functionality or bug fixes.
-- Write clear, concise commit messages and pull request descriptions.
-
-### Issues
-
-Feel free to report bugs or suggest enhancements by creating an issue. Be sure to include detailed information about the problem and, if possible, steps to reproduce it.
+Use the issue templates for bug reports and feature requests. Remove personal information and secrets from logs, screenshots, and example requests before posting them publicly. Follow the [Code of Conduct](CODE_OF_CONDUCT.md) when participating in the project.

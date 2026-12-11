@@ -1,10 +1,23 @@
-Fixes #<issue_number_goes_here>
+## Summary
 
-> It's a good idea to open an issue first for discussion.
+Describe the change and the user need it addresses.
 
-**Description**
-A brief summary of what this PR does and why.
+## Validation
 
-- [ ] Tests pass
-- [ ] README updated if needed
-- [ ] No breaking changes (or described below)
+- [ ] `make test`
+- [ ] `make lint`
+- [ ] `make build`
+- [ ] Documentation updated when behavior or methodology changed
+
+## Data and security review
+
+- [ ] No credentials, private data, or unverified observations were added
+- [ ] Data provenance and limitations remain clear
+
+## Compatibility
+
+Describe any breaking changes or migration steps, or write `None`.
+
+## Related issues
+
+Closes #
