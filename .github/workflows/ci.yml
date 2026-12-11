@@ -2,32 +2,61 @@ name: CI
 
 on:
   push:
-    branches: [main]
   pull_request:
-    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  build:
+  checks:
+    name: Test and build
     runs-on: ubuntu-latest
-
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 12.3.4
+          run_install: false
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
+          cache: pnpm
 
-      # Uncomment and adjust the steps below to match your project's setup
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
 
-      # - name: Install dependencies
-      #   run: npm ci
+      - name: Install JavaScript dependencies
+        run: pnpm install --frozen-lockfile
 
-      # - name: Lint
-      #   run: npm run lint
+      - name: Lint web application
+        run: pnpm lint
 
-      # - name: Run tests
-      #   run: npm test
+      - name: Type-check web application
+        run: pnpm typecheck
 
-      # - name: Build
-      #   run: npm run build
+      - name: Test Go packages
+        run: go test ./...
+
+      - name: Vet Go packages
+        run: go vet ./...
+
+      - name: Build Go services
+        run: go build ./services/api ./services/ingestion
+
+      - name: Build web application
+        run: pnpm build
+
+      - name: Audit production dependencies
+        run: pnpm audit --prod --filter @chargeatlas/web
