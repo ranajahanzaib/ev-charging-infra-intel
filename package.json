@@ -1,0 +1,15 @@
+{
+  "name": "chargeatlas",
+  "private": true,
+  "packageManager": "pnpm@12.3.4",
+  "scripts": {
+    "dev": "pnpm --filter @chargeatlas/web dev",
+    "build": "pnpm --filter @chargeatlas/web build",
+    "lint": "pnpm --filter @chargeatlas/web lint",
+    "typecheck": "pnpm --filter @chargeatlas/web typecheck",
+    "test": "go test ./..."
+  },
+  "engines": {
+    "node": ">=22.14.0"
+  }
+}

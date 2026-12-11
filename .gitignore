@@ -43,11 +43,15 @@ test-timings.json
 
 # Misc
 .DS_Store
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+.secrets/
 
 # Logs
 *.log
@@ -83,3 +87,11 @@ __pycache__/
 htmlcov/
 
 PLAN.md
+**/AGENTS.md
+
+# ChargeAtlas local data and package caches
+.pnpm-store/
+.npm-cache/
+.cache/
+data/current/
+data/snapshots/

@@ -1,0 +1,19 @@
+services:
+  postgis:
+    image: postgis/postgis:16-3.7
+    environment:
+      POSTGRES_DB: chargeatlas
+      POSTGRES_USER: chargeatlas
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env before starting PostGIS}
+    ports:
+      - "5432:5432"
+    volumes:
+      - chargeatlas_pg:/var/lib/postgresql/data
+      - ./migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chargeatlas -d chargeatlas"]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+volumes:
+  chargeatlas_pg:
