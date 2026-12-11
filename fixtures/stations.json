@@ -1,0 +1,13 @@
+{
+  "snapshot_id": "synthetic-fixture-v1",
+  "source": "Synthetic test fixture — fabricated records, not observed infrastructure",
+  "retrieved_at": "2026-12-09T00:00:00Z",
+  "total_results": 5,
+  "fuel_stations": [
+    {"id": 900001, "station_name": "Synthetic Test Site VA 01", "state": "VA", "city": "Fixture City", "status_code": "E", "access_code": "public", "ev_network": "Synthetic Network A", "latitude": 38.0300, "longitude": -78.4800, "ev_dc_fast_num": 4, "ev_connector_types": ["J1772COMBO"], "ev_charging_units": [{"charging_level":"dc_fast","port_count":4,"connectors":{"J1772COMBO":{"power_kw":150,"port_count":4}}}]},
+    {"id": 900002, "station_name": "Synthetic Test Site VA 02", "state": "VA", "city": "Fixture City", "status_code": "E", "access_code": "public", "ev_network": "Synthetic Network B", "latitude": 37.5400, "longitude": -77.4400, "ev_dc_fast_num": 8, "ev_connector_types": ["J1772COMBO", "NACS"], "ev_charging_units": [{"charging_level":"dc_fast","port_count":8,"connectors":{"J1772COMBO":{"power_kw":350,"port_count":8}}}]},
+    {"id": 900003, "station_name": "Synthetic Test Site NC 01", "state": "NC", "city": "Fixture City", "status_code": "E", "access_code": "public", "ev_network": "Synthetic Network A", "latitude": 35.7800, "longitude": -78.6400, "ev_dc_fast_num": 6, "ev_connector_types": ["CHADEMO"], "ev_charging_units": [{"charging_level":"dc_fast","port_count":6,"connectors":{"CHADEMO":{"power_kw":null,"port_count":6}}}]},
+    {"id": 900004, "station_name": "Synthetic Planned Site", "state": "NC", "city": "Fixture City", "status_code": "P", "access_code": "public", "ev_network": "Synthetic Network C", "latitude": 36.0000, "longitude": -78.0000, "ev_dc_fast_num": 8, "ev_connector_types": ["J1772COMBO"]},
+    {"id": 900005, "station_name": "Synthetic Private Site", "state": "VA", "city": "Fixture City", "status_code": "E", "access_code": "private", "ev_network": "Synthetic Network C", "latitude": 38.2000, "longitude": -78.3000, "ev_dc_fast_num": 2, "ev_connector_types": ["J1772COMBO"]}
+  ]
+}
