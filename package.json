@@ -1,7 +1,7 @@
 {
   "name": "chargeatlas",
   "private": true,
-  "packageManager": "pnpm@12.3.4",
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "dev": "pnpm --filter @chargeatlas/web dev",
     "build": "pnpm --filter @chargeatlas/web build",
